@@ -1,6 +1,15 @@
 (() => {
   document.documentElement.classList.add('js');
 
+  const footerRow = document.querySelector('footer .footer-row');
+  if (footerRow && !document.querySelector('[data-analytics-disclosure]')) {
+    const disclosure = document.createElement('p');
+    disclosure.className = 'posthog-disclosure';
+    disclosure.dataset.analyticsDisclosure = '';
+    disclosure.textContent = 'Analityka PostHog rejestruje odsłony, kliknięcia i wybrane zdarzenia prototypu. Nie wysyłamy tekstu pól, CV, odpowiedzi ani nagrań. Korzystaj wyłącznie z fikcyjnych danych.';
+    footerRow.insertAdjacentElement('afterend', disclosure);
+  }
+
   const profiles = [
     {
       id: 'C1', name: 'Kuba', initials: 'K', archetype: 'Build',

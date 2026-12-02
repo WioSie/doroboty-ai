@@ -241,6 +241,7 @@
     .closing-copy p { max-width: 510px; margin: 0; color: #8096aa; font-size: 9px; line-height: 1.7; text-align: right; }
     footer { padding: 22px 0 27px; border-top: 1px solid rgba(149,191,221,.1); color: #71869a; font-size: 9px; }
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .posthog-disclosure { margin: 14px 0 0; color: #71869a; font-size: 9px; line-height: 1.7; }
     .footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--white); font-size: 12px; font-weight: 720; letter-spacing: -.04em; }
     .footer-brand em { color: var(--cyan); font-style: normal; }
     .footer-mark { width: 21px; height: 21px; display: grid; place-items: center; border-radius: 6px; background: var(--cyan); color: var(--night); }

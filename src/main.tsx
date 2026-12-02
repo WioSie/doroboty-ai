@@ -12,15 +12,24 @@ if (posthogToken && posthogHost) {
   posthog.init(posthogToken, {
     api_host: posthogHost,
     defaults: "2026-08-30",
-    logs: {
-      serviceName: "doroboty-ai-web",
-      environment: import.meta.env.MODE,
+    persistence_name: "doroboty-ai-anonymous",
+    person_profiles: "identified_only",
+    autocapture: {
+      dom_event_allowlist: ["click"],
+      element_allowlist: ["a", "button"],
     },
-    capture_exceptions: {
-      capture_unhandled_errors: true,
-      capture_unhandled_rejections: true,
-      capture_console_errors: false,
-    },
+    mask_all_text: true,
+    mask_all_element_attributes: true,
+    disable_session_recording: true,
+    disable_capture_url_hashes: true,
+    save_campaign_params: false,
+    save_referrer: false,
+    get_current_url: (url) => `${new URL(url).origin}/`,
+    capture_performance: false,
+    capture_heatmaps: false,
+    capture_dead_clicks: false,
+    rageclick: false,
+    capture_exceptions: false,
   });
 } else if (import.meta.env.DEV) {
   const missingVariable = posthogToken

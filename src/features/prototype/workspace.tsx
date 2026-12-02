@@ -314,11 +314,6 @@ export function ApplyPage() {
         job_id: job!.id,
         job_category: job!.category,
       });
-      posthog.logger.info("application submitted", {
-        event: "application_submitted",
-        job_id: job!.id,
-        job_category: job!.category,
-      });
       submittedOnce.current = true;
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

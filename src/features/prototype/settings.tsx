@@ -124,9 +124,11 @@ export function PrivacyPage() {
           ani poufnych informacji.
         </p>
         <p>
-          Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki. Aplikacja nie wysyła
-          ich do bazy, dostawcy AI ani systemu analitycznego. Plik eksportu zawiera cały lokalny
-          scenariusz, w tym notatki.
+          Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki. PostHog otrzymuje
+          ograniczone zdarzenia o odsłonach i kliknięciach oraz zagregowane zdarzenia prototypu.
+          Tekst i atrybuty elementów są maskowane, a adresy URL ograniczone do domeny. Nie wysyłamy
+          tekstu formularzy, treści CV, odpowiedzi z rozmowy ani nagrań. Plik eksportu zawiera cały
+          lokalny scenariusz, w tym notatki.
         </p>
         <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane

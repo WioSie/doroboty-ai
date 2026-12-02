@@ -142,13 +142,6 @@ export function EmployerJobEditor() {
         job_category: parsed.data.category,
         job_function: parsed.data.function,
       });
-      posthog.logger.info("job published", {
-        event: "job_published",
-        job_id: parsed.data.id,
-        is_new: !existing,
-        job_category: parsed.data.category,
-        job_function: parsed.data.function,
-      });
       navigate("/app/oferty");
     }
   }

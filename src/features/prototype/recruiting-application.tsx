@@ -47,12 +47,6 @@ export function RecruitingApplication({ application }: { application: Applicatio
                           previous_stage: application.stage,
                           new_stage: stage,
                         });
-                        posthog.logger.info("application stage changed", {
-                          event: "application_stage_changed",
-                          application_id: application.id,
-                          previous_stage: application.stage,
-                          new_stage: stage,
-                        });
                         setNote("");
                         setAnnouncement(`Zapisano etap: ${stageLabels[stage]}.`);
                         pendingFocus.current = true;
