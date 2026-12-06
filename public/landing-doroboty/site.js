@@ -1,6 +1,17 @@
 (() => {
   document.documentElement.classList.add('js');
 
+  const trackDemoSignIn = personaType => {
+    document.dispatchEvent(new CustomEvent('doroboty:telemetry', {
+      detail: { name: 'demo_sign_in_completed', personaType }
+    }));
+  };
+  const trackDemoApplicationSubmitted = aiInterviewIncluded => {
+    document.dispatchEvent(new CustomEvent('doroboty:telemetry', {
+      detail: { name: 'demo_application_submitted', aiInterviewIncluded }
+    }));
+  };
+
   const footerRow = document.querySelector('footer .footer-row');
   if (footerRow && !document.querySelector('[data-analytics-disclosure]')) {
     const disclosure = document.createElement('p');
@@ -1813,6 +1824,7 @@
     };
     applications.push(item);
     writeJSON(keys.applications, applications);
+    trackDemoApplicationSubmitted(aiInterviewUsed);
     updateApplicationButtons();
     updateAccountOverview();
     flow.stage = 'success';
@@ -1841,6 +1853,7 @@
   const isValidDemoJobId = id => typeof id === 'string' && (/^pub-\d{6}$/.test(id) || /^rec-[a-z0-9-]{8,64}$/i.test(id));
   const completeLogin = profileId => {
     setSession(profileId);
+    trackDemoSignIn('candidate');
     updateLoginUI();
     updateApplicationButtons();
     updateAccountOverview();
@@ -1853,6 +1866,7 @@
   };
   const completeRecruiterLogin = () => {
     setRecruiterSession();
+    trackDemoSignIn('recruiter');
     const requested = new URLSearchParams(window.location.search).get('next') || 'rekruter.html';
     const next = ['rekruter.html', 'rekruter-utworz.html', 'rekruter-oferty.html'].includes(requested.split(/[?#]/)[0]) ? requested.split(/[?#]/)[0] : 'rekruter.html';
     window.location.assign(next);

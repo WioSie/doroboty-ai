@@ -64,6 +64,30 @@ export default function HomePage() {
       });
     });
 
+    document.addEventListener("doroboty:telemetry", (event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (!detail || typeof detail !== "object") return;
+
+      const payload = detail as Record<string, unknown>;
+      if (
+        payload.name === "demo_sign_in_completed" &&
+        (payload.personaType === "candidate" || payload.personaType === "recruiter")
+      ) {
+        posthog.capture("demo_sign_in_completed", {
+          persona_type: payload.personaType,
+        });
+      }
+
+      if (
+        payload.name === "demo_application_submitted" &&
+        typeof payload.aiInterviewIncluded === "boolean"
+      ) {
+        posthog.capture("demo_application_submitted", {
+          ai_interview_included: payload.aiInterviewIncluded,
+        });
+      }
+    });
+
     document.defaultView?.addEventListener("hashchange", () => trackEmbeddedPage(document));
   }, [posthog, trackEmbeddedPage]);
 
